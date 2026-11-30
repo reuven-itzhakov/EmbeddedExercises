@@ -1,17 +1,7 @@
-CC = gcc
-CFLAGS = -Wall -g
+CC := $(HOME)/reuvenTemp/rpi-buildroot-2026.08/output/host/bin/aarch64-linux-gcc
+STAGING := $(HOME)/reuvenTemp/rpi-buildroot-2026.08/output/staging
+CFLAGS := -Wall -O2 -I$(STAGING)/usr/include
+LDFLAGS := -L$(STAGING)/usr/lib -lgpiod
 
-DIRS ?= exMod
-SRCS := $(wildcard $(addsuffix /*.c,$(DIRS)))
-
-TARGETS := $(SRCS:.c=)
-
-.PHONY: all clean
-
-all: $(TARGETS)
-
-%: %.c
-	$(CC) $(CFLAGS) $< -o $@
-
-clean:
-	rm -f $(TARGETS)
+exLed/led: exLed/led.c
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS)
